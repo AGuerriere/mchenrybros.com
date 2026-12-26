@@ -1,4 +1,13 @@
 import ProjectPage from "../components/ProjectPage";
+import { pageMetadata } from "../lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Ballycastle Homecare Showroom | McHenry Bros",
+  description:
+    "A three-floor commercial showroom and warehouse in the heart of Ballycastle, built by McHenry Bros with energy-efficient materials.",
+  path: "/ballycastle-homecare",
+  image: "/images/homecare.webp",
+});
 
 export default function Homecare() {
   return (

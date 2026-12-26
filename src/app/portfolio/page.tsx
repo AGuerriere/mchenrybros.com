@@ -2,6 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 import PageHeader from "../components/PageHeader";
 import WhatsAppBand from "../components/WhatsAppBand";
+import { pageMetadata } from "../lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Building Projects in Ballycastle | McHenry Bros",
+  description:
+    "See homes, hotels and commercial buildings by McHenry Bros, including The Salthouse Hotel, The Paddocks and Ballycastle Homecare.",
+  path: "/portfolio",
+  image: "/images/aerial.webp",
+});
 
 const projects = [
   {

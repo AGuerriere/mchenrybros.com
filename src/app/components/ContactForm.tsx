@@ -1,4 +1,5 @@
 import FormComponent from "./FormComponent";
+import OfficeMap from "./OfficeMap";
 import WhatsAppButton from "./WhatsAppButton";
 import { people, telLink } from "../lib/contact";
 
@@ -23,14 +24,7 @@ export default function ContactForm() {
             ))}
           </dl>
 
-          <iframe
-            className="mt-8 min-h-[240px] w-full flex-1 rounded-lg border-0 bg-ink/5"
-            title="Map showing the McHenry Bros office in Ballycastle"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4554.236378666955!2d-6.25119245130138!3d55.19869289153625!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4861d3cd0c5eaaab%3A0x9c0700f19c89ab6c!2sMcHenry%20Bros%20Ltd!5e0!3m2!1sen!2suk!4v1708093786911!5m2!1sen!2suk"
-            loading="lazy"
-            allowFullScreen
-            referrerPolicy="no-referrer-when-downgrade"
-          ></iframe>
+          <OfficeMap />
         </div>
 
         <div className="rounded-xl bg-white p-6 lg:p-8">

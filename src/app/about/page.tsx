@@ -1,6 +1,15 @@
 import Image from "next/image";
 import ContactForm from "../components/ContactForm";
 import PageHeader from "../components/PageHeader";
+import { pageMetadata } from "../lib/seo";
+
+export const metadata = pageMetadata({
+  title: "About Us | McHenry Bros, Ballycastle Builders",
+  description:
+    "Started in 1980 by John and Dennis McHenry and now run by their sons, McHenry Bros builds quality homes in Ballycastle and the surrounding areas.",
+  path: "/about",
+  image: "/images/detached.webp",
+});
 
 export default function About() {
   return (

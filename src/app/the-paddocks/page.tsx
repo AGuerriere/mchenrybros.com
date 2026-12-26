@@ -1,4 +1,13 @@
 import ProjectPage from "../components/ProjectPage";
+import { pageMetadata } from "../lib/seo";
+
+export const metadata = pageMetadata({
+  title: "The Paddocks: New Homes in Ballycastle | McHenry Bros",
+  description:
+    "The Paddocks is a development of spacious, modern homes by McHenry Bros on the outskirts of Ballycastle, with views of the surrounding countryside.",
+  path: "/the-paddocks",
+  image: "/images/paddocks.webp",
+});
 
 export default function ThePaddocks() {
   return (

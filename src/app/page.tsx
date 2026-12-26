@@ -2,6 +2,26 @@ import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "./components/ContactForm";
 import WhatsAppButton from "./components/WhatsAppButton";
+import { faqs } from "./lib/faqs";
+import { businessJsonLd, pageMetadata } from "./lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Builders in Ballycastle, Co. Antrim | McHenry Bros",
+  description:
+    "Family-run builders in Ballycastle with over 30 years of experience in family homes, luxury homes and commercial properties. Message us on WhatsApp.",
+  path: "/",
+  image: "/images/Lodge.webp",
+});
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
 
 const services = [
   {
@@ -40,6 +60,7 @@ const values = [
 export default function Home() {
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([businessJsonLd, faqJsonLd]) }} />
       {/* Hero */}
       <section className="bg-forest text-white">
         <div className="relative lg:flex lg:min-h-[min(680px,calc(100vh-72px))] lg:items-center">
@@ -137,6 +158,21 @@ export default function Home() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Common questions */}
+      <section className="border-t border-ink/10 py-14 lg:py-20">
+        <div className="container-page grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <h2 className="heading-2">Common questions</h2>
+          <dl className="divide-y divide-ink/15 border-y border-ink/15">
+            {faqs.map(({ question, answer }) => (
+              <div key={question} className="py-5">
+                <dt className="heading-3">{question}</dt>
+                <dd className="mt-2 leading-relaxed">{answer}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 

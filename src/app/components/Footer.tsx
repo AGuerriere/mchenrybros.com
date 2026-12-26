@@ -36,10 +36,13 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-white/15">
-        <div className="container-page flex items-center justify-between py-3 text-sm">
-          <p>McHenry Bros &copy;</p>
+        <div className="container-page flex items-center justify-between gap-6 py-3 text-sm">
+          <div className="space-y-1">
+            <p>McHenry Bros &copy;</p>
+            <p>No cookies: this website does not use cookies or track you.</p>
+          </div>
           <Link href="https://mindtechnica.com/">
-            <Image src="./images/mindtechnica.png" width={80} height={51} alt="Website by Mind Technica" />
+            <Image src="./images/mindtechnica.png" width={80} height={51} alt="Website by Mind Technica" className="shrink-0" />
           </Link>
         </div>
       </div>

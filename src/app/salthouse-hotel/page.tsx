@@ -1,4 +1,13 @@
 import ProjectPage from "../components/ProjectPage";
+import { pageMetadata } from "../lib/seo";
+
+export const metadata = pageMetadata({
+  title: "The Salthouse Hotel, Ballycastle | McHenry Bros",
+  description:
+    "How McHenry Bros built the Salthouse Hotel in Ballycastle: a boutique hotel with a spa, two restaurants and cottage chalets, completed in May 2020.",
+  path: "/salthouse-hotel",
+  image: "/images/aerial.webp",
+});
 
 export default function Salthouse() {
   return (
