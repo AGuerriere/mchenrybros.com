@@ -1,14 +1,11 @@
-import Navbar from "../components/Navbar"
-import Footer from "../components/Footer"
+import Link from "next/link";
 
 export default function Success() {
-  return(
-    <>
-      <Navbar />
-      <main className="h-[50vh] flex justify-center items-center m-10">
-        <h1 className="text-2xl xl:text-5xl text-black font-normal">Thank you for your message! A member of our stuff will get in touch with you soon!</h1>
-      </main>
-      <Footer />
-    </>
-  )
+  return (
+    <main className="container-page flex min-h-[50vh] flex-col items-start justify-center py-14">
+      <h1 className="heading-1">Thank you for your message</h1>
+      <p className="lead mt-4">A member of our staff will get in touch with you soon.</p>
+      <Link href="./" className="btn mt-8 bg-forest text-white hover:bg-forest-light">Back to home</Link>
+    </main>
+  );
 }

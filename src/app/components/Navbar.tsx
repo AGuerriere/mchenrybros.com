@@ -1,87 +1,95 @@
-'use client'
+"use client";
 
-import Image from "next/image"
+import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import WhatsAppButton from "./WhatsAppButton";
+
+const projectPages = ["/the-paddocks", "/salthouse-hotel", "/ballycastle-homecare"];
+
+const links = [
+  { href: "./", label: "Home", paths: ["/"] },
+  { href: "./about", label: "About us", paths: ["/about"] },
+  { href: "./portfolio", label: "Portfolio", paths: ["/portfolio", ...projectPages] },
+];
 
 export default function Navbar() {
-  const [hidden, toggleHidden] = useState(1)
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
 
-  function triggerToggle() {
-    const toggle = hidden === 1 ? 0 : 1;
-    toggleHidden(toggle);
-  }
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
-    <>
-      {/* Desktop */}
-      <nav className="hidden lg:flex w-full justify-between h-[100px] items-center">
-        <div className="pl-10">
-        <Link href="./">
-          <Image
-            src="./images/logo.webp"
-            width={105}
-            height={64}
-            alt="McHenry Bros logo"
-          />
-          </Link>
-        </div>
-        <ul className="flex w-1/2 justify-between h-full items-center [&_li]:h-full [&_li]:flex [&_li]:items-center">
-          <li><Link href="./" id="homenav" className="hover:underline hover:decoration-2 hover:font-bold">HOME</Link></li>
-          <li><Link href="./about" id="aboutnav" className="hover:underline hover:decoration-2 hover:font-bold">ABOUT US</Link></li>
-          <li><Link href="./portfolio" id="portfolionav" className="hover:underline hover:decoration-2 hover:font-bold">PORTFOLIO</Link></li>
-          <li className="bg-emerald-600 w-[250px] text-white flex justify-center"><a href="https://mchenrybros.com/#contact-us" className="hover:underline hover:decoration-2 hover:font-bold max-content">CONTACT US</a></li>
-        </ul>
-      </nav>
-      {/* Mobile Closed */}
-      <nav className="flex lg:hidden w-full justify-between h-[100px] items-center pl-1 pr-6">
-        <div className="">
-        <Link href="./">
-          <Image
-            src="./images/logo.webp"
-            width={105}
-            height={64}
-            alt="McHenry Bros logo"
-          />
-          </Link>
-        </div>
-        <div className="">
-          <Image
-            src="./images/menu.svg"
-            width={34}
-            height={26}
-            alt="Hamburger menu logo"
-            onClick={() => triggerToggle()}
-          />
-        </div>
-      </nav>
-      {/* Mobile Opened */}
-      <nav className={`${hidden === 1 ? 'hidden' : 'flex'} bg-white flex-col w-[100vw] h-[100vh] pt-4 fixed top-0 left-0 z-[100] items-center text-xl text-2xl leading-7`}>
-        <div className="w-full flex justify-between pl-11 pr-11 pt-7 pb-16">
-          <Link
-            href="./"
-            onClick={() => triggerToggle()}>
-            <Image
-              src="./images/logo.webp"
-              width={105}
-              height={64}
-              alt="McHenry Bros Logo"
-            />
-          </Link>
-          <Image
-            src="./images/close.svg"
-            width={24}
-            height={24}
-            alt="Close Icon"
-            className="text-teal-700"
-            onClick={() => triggerToggle()}
-          />
-        </div>
-        <Link href="./" className="text-center w-3/4 active:text-black pb-7 border-solid border-b-2" onClick={() => triggerToggle()}>Home</Link>
-        <Link href="./about" className="text-center w-3/4 active:text-black pb-7 pt-7 border-solid border-b-2" onClick={() => triggerToggle()}>About</Link>
-        <Link href="./portfolio" className="text-center w-3/4 active:text-black pb-7 pt-7 border-solid border-b-2" onClick={() => triggerToggle()}>Portfolio</Link>
-        <a href="https://mchenrybros.com/#contact-us" className="text-center w-[216px] h-[69.78px] active:text-black mt-7 flex items-center justify-center bg-emerald-600 rounded-[17px] text-white" onClick={() => triggerToggle()}>Contact Us</a>
-      </nav>
+    <header className="sticky top-0 z-50 border-b border-ink/10 bg-white">
+      <div className="container-page flex h-[72px] items-center justify-between">
+        <Link href="./" onClick={close}>
+          <Image src="./images/logo.webp" width={78} height={50} alt="McHenry Bros home" priority />
+        </Link>
 
-    </>
-  )
+        <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
+          {links.map(({ href, label, paths }) => {
+            const active = paths.includes(pathname);
+            return (
+              <Link
+                key={href}
+                href={href}
+                aria-current={active ? "page" : undefined}
+                className={`border-b-2 py-1 font-medium transition-colors hover:border-gold ${
+                  active ? "border-gold" : "border-transparent"
+                }`}
+              >
+                {label}
+              </Link>
+            );
+          })}
+          <a href="./#contact-us" className="border-b-2 border-transparent py-1 font-medium transition-colors hover:border-gold">
+            Contact
+          </a>
+          <WhatsAppButton />
+        </nav>
+
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen(!open)}
+          className="-mr-3 flex h-12 w-12 items-center justify-center lg:hidden"
+        >
+          <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <path d={open ? "M5 5l14 14M19 5L5 19" : "M3 6h18M3 12h18M3 18h18"} />
+          </svg>
+        </button>
+      </div>
+
+      {open && (
+        <nav id="mobile-menu" aria-label="Mobile" className="absolute inset-x-0 top-full border-b border-ink/10 bg-white shadow-lg lg:hidden">
+          <div className="container-page flex flex-col pb-5">
+            {links.map(({ href, label, paths }) => (
+              <Link
+                key={href}
+                href={href}
+                onClick={close}
+                aria-current={paths.includes(pathname) ? "page" : undefined}
+                className="border-b border-ink/10 py-4 text-lg font-medium aria-[current=page]:font-bold"
+              >
+                {label}
+              </Link>
+            ))}
+            <a href="./#contact-us" onClick={close} className="py-4 text-lg font-medium">
+              Contact
+            </a>
+            <WhatsAppButton className="mt-1 w-full" />
+          </div>
+        </nav>
+      )}
+    </header>
+  );
 }

@@ -1,51 +1,48 @@
-import Image from "next/image"
+import Image from "next/image";
 import Link from "next/link";
+import { people, telLink } from "../lib/contact";
 
 export default function Footer() {
   return (
-    <>
-      <div className="bg-zinc-300 bg-opacity-20 lg:pt-10 lg:pb-10 pb-5 pt-5 lg:pt-10 lg:pb-10">
-        <div className="flex justify-center">
-          <div className="max-w-[1278px] flex flex-col lg:flex-row justify-between w-full pl-5 pr-5">
-            <div className="mb-8 -ml-4">
-              <Image
-                src="./images/logo.webp"
-                width={105}
-                height={64}
-                alt="McHenry Bros logo"
-              />
-            </div>
-            <div className="text-base leading-normal text-neutral-700">
-              <p className="mb-8 font-bold">Quick Links</p>
-              <ul className="mb-8">
-                <li><Link href="./">HOME</Link></li>
-                <li><Link href="./about">ABOUT US</Link></li>
-                <li><Link href="./portfolio">PORTFOLIO</Link></li>
-                <li><a href="https://mchenrybros.com/#contact-us">CONTACT US</a></li>
-                <li><a href="https://www.facebook.com/mchenrybros">FOLLOW US</a></li>
-              </ul>
-            </div>
-            <div>
-              <p className="mb-8 font-bold">Contact Information</p>
-              <p className="font-bold">Location</p>
-              <p>Appointments Only</p>
-              <p>2 The Diamond, Ballycastle</p>
-              <p>Co.Antrim, BT54 6AW</p>
-            </div>
-          </div>
+    <footer className="bg-ink pb-24 text-white lg:pb-0">
+      <div className="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
+        <Image src="./images/logo-white.png" width={125} height={80} alt="McHenry Bros" />
+        <div>
+          <h2 className="mb-3 font-semibold text-gold">Pages</h2>
+          <ul className="space-y-2">
+            <li><Link href="./" className="hover:underline">Home</Link></li>
+            <li><Link href="./about" className="hover:underline">About us</Link></li>
+            <li><Link href="./portfolio" className="hover:underline">Portfolio</Link></li>
+            <li><a href="./#contact-us" className="hover:underline">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 className="mb-3 font-semibold text-gold">Get in touch</h2>
+          <ul className="space-y-2">
+            {people.map(({ name, phone }) => (
+              <li key={name}>
+                {name}: <a href={telLink(phone)} className="whitespace-nowrap hover:underline">{phone}</a>
+              </li>
+            ))}
+            <li><a href="https://www.facebook.com/mchenrybros" className="hover:underline">Follow us on Facebook</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 className="mb-3 font-semibold text-gold">Office</h2>
+          <address className="space-y-2 not-italic">
+            <p>2 The Diamond, Ballycastle<br />Co. Antrim, BT54 6AW</p>
+            <p>By appointment only</p>
+          </address>
         </div>
       </div>
-      <div className="bg-emerald-600 text-white flex flex-row justify-evenly items-center">
-        <p>McHenry Bros &copy;</p>
-        <Link href="https://mindtechnica.com/">
-          <Image
-            src="./images/mindtechnica.png"
-            width={80}
-            height={70}
-            alt="Mind Technica Logo"
-          />
-        </Link>
+      <div className="border-t border-white/15">
+        <div className="container-page flex items-center justify-between py-3 text-sm">
+          <p>McHenry Bros &copy;</p>
+          <Link href="https://mindtechnica.com/">
+            <Image src="./images/mindtechnica.png" width={80} height={51} alt="Website by Mind Technica" />
+          </Link>
+        </div>
       </div>
-    </>
-  )
+    </footer>
+  );
 }
