@@ -41,7 +41,7 @@ export default function Contact() {
 
   return (
     <>
-      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col mb-10">
+      <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-6 flex flex-col gap-5">
         <input
           {...register("botcheck")}
           type="checkbox"
@@ -52,53 +52,65 @@ export default function Contact() {
           {...register("redirect")}
           value="./success" />
 
-        <div className="mb-3">
+        <div>
+          <label htmlFor="yourname" className="mb-1.5 block font-medium">Name</label>
           <input
             {...register("name", { required: true })}
-            className="bg-grey3 h-16 pl-5 rounded border mb-3 placeholder:text-grey4 w-full"
-            placeholder="Name*"
+            className="field"
             type="text"
+            autoComplete="name"
+            aria-invalid={!!errors.name}
             id="yourname" />
+          {errors.name && <p className="mt-1 text-sm text-red-700">Please enter your name.</p>}
         </div>
 
-        <div className="mb-3">
+        <div>
+          <label htmlFor="youremail" className="mb-1.5 block font-medium">Email</label>
           <input
             {...register("email", { required: true })}
-            className="bg-grey3 h-16 pl-5 rounded border mb-3 placeholder:text-grey4 w-full"
-            placeholder="Email*"
+            className="field"
             type="email"
+            autoComplete="email"
+            aria-invalid={!!errors.email}
             id="youremail" />
+          {errors.email && <p className="mt-1 text-sm text-red-700">Please enter your email.</p>}
         </div>
 
-        <div className="mb-3">
+        <div>
+          <label htmlFor="whatservice" className="mb-1.5 block font-medium">Mobile number</label>
           <input
             {...register("whatservice", { required: true })}
-            className="bg-grey3 h-16 pl-5 rounded border mb-3 placeholder:text-grey4 w-full"
-            placeholder="Mobile Number*"
-            typeof="tel"
-            id="whatservice"></input>
+            className="field"
+            type="tel"
+            autoComplete="tel"
+            aria-invalid={!!errors.whatservice}
+            id="whatservice" />
+          {errors.whatservice && <p className="mt-1 text-sm text-red-700">Please enter your mobile number.</p>}
         </div>
 
-        <div className="mb-3">
-          <input
+        <div>
+          <label htmlFor="yourmessage" className="mb-1.5 block font-medium">Message</label>
+          <textarea
             {...register("message", { required: true })}
-            className="bg-grey3 h-16 pl-5 rounded border mb-3 placeholder:text-grey4 w-full"
-            placeholder="Type your message here*"
-            id="yourmessage"></input>
+            className="field"
+            rows={5}
+            aria-invalid={!!errors.message}
+            id="yourmessage" />
+          {errors.message && <p className="mt-1 text-sm text-red-700">Please write a message.</p>}
         </div>
 
-        <button className="w-[200px] h-12 px-6 py-3 hover:bg-emerald-600 rounded-[5px] border-gold border-2 hover:border-0 text-gold hover:text-white justify-center items-center gap-2 inline-flex">
-          <div className="text-base font-semibold leading-normal">Send</div>
+        <button disabled={isSubmitting} className="btn w-full bg-forest text-white hover:bg-forest-light disabled:opacity-60">
+          {isSubmitting ? "Sending…" : "Send message"}
         </button>
       </form>
 
       {isSubmitSuccessful && isSuccess && (
-        <div className="mt-3 text-sm text-center text-green-500">
+        <div className="mt-3 text-sm text-center text-green-700">
           {message || "Success. Message sent successfully"}
         </div>
       )}
       {isSubmitSuccessful && !isSuccess && (
-        <div className="mt-3 text-sm text-center text-red-500">
+        <div className="mt-3 text-sm text-center text-red-700">
           {message || "Something went wrong. Please try later."}
         </div>
       )}

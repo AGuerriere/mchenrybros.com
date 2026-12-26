@@ -2,17 +2,66 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
 
-.wide-div {
-  margin-left: calc(-50vw + 50%);
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-gold;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
-#home a#homenav,
-#portfolio a#portfolionav,
-#about a#aboutnav,
-#contact a#connav,
-#salthouse a#portfolionav,
-#paddocks a#portfolionav,
-#homecare a#portfolionav {
-    font-weight: 700;
+/* One container, one section rhythm and one type scale for every page. */
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1240px] px-5 lg:px-8;
+  }
+
+  .section {
+    @apply py-14 lg:py-20;
+  }
+
+  .heading-1 {
+    @apply text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl;
+  }
+
+  .heading-2 {
+    @apply text-3xl font-bold leading-tight tracking-tight lg:text-4xl;
+  }
+
+  .heading-3 {
+    @apply text-xl font-semibold leading-snug;
+  }
+
+  .lead {
+    @apply text-lg leading-relaxed;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[3rem] items-center justify-center gap-2.5 whitespace-nowrap rounded-lg px-6 py-3 text-base font-semibold transition-colors;
+  }
+
+  .field {
+    @apply block w-full rounded-lg border border-ink/25 bg-white px-4 py-3 text-base text-ink focus:border-forest focus:outline focus:outline-2 focus:outline-offset-0 focus:outline-forest;
+  }
 }

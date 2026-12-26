@@ -1,43 +1,16 @@
-import { MetadataRoute } from 'next'
- 
+import { MetadataRoute } from "next";
+import { siteUrl } from "./lib/seo";
+
+// Update a page's date when its content changes.
+const pages = [
+  { path: "/", lastModified: "2026-12-26" },
+  { path: "/about", lastModified: "2026-12-26" },
+  { path: "/portfolio", lastModified: "2026-12-26" },
+  { path: "/salthouse-hotel", lastModified: "2026-12-26" },
+  { path: "/the-paddocks", lastModified: "2026-12-26" },
+  { path: "/ballycastle-homecare", lastModified: "2026-12-26" },
+];
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: 'https://mchenrybros.com/',
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 1,
-    },
-    {
-      url: 'https://mchenrybros.com/about',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: 'https://mchenrybros.com/portfolio',
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: 'https://mchenrybros.com/salthouse-hotel',
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: 'https://mchenrybros.com/the-paddocks',
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: 'https://mchenrybros.com/ballycasle-homecare',
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    
-  ]
+  return pages.map(({ path, lastModified }) => ({ url: `${siteUrl}${path}`, lastModified }));
 }

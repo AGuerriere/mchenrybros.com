@@ -1,103 +1,83 @@
-import Navbar from "../components/Navbar"
-import Footer from "../components/Footer"
-import Image from "next/image"
-import SeeProjectButton from "../components/SeeProjectButton"
-import Link from "next/link"
+import Image from "next/image";
+import Link from "next/link";
+import PageHeader from "../components/PageHeader";
+import WhatsAppBand from "../components/WhatsAppBand";
+import { pageMetadata } from "../lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Building Projects in Ballycastle | McHenry Bros",
+  description:
+    "See homes, hotels and commercial buildings by McHenry Bros, including The Salthouse Hotel, The Paddocks and Ballycastle Homecare.",
+  path: "/portfolio",
+  image: "/images/aerial.webp",
+});
+
+const projects = [
+  {
+    title: "The Salthouse Hotel",
+    tagline: "An oasis of luxury",
+    href: "./salthouse-hotel",
+    images: [
+      { src: "./images/aerial.webp", alt: "Aerial view of the Salthouse Hotel at sunset" },
+      { src: "./images/chalet.webp", alt: "Timber-framed chalets at the Salthouse Hotel" },
+    ],
+  },
+  {
+    title: "The Paddocks",
+    tagline: "Where luxury meets serenity",
+    href: "./the-paddocks",
+    images: [
+      { src: "./images/paddocks.webp", alt: "Detached homes at The Paddocks" },
+      { src: "./images/semi-kitchen2.webp", alt: "Fitted kitchen with a breakfast bar" },
+    ],
+  },
+  {
+    title: "Homecare Kitchens and Bathrooms",
+    tagline: "Commercial success",
+    href: "./ballycastle-homecare",
+    images: [
+      { src: "./images/homecare.webp", alt: "Ballycastle Homecare shopfront" },
+      { src: "./images/homecare2.webp", alt: "Side view of the Ballycastle Homecare building" },
+    ],
+  },
+];
 
 export default function Portfolio() {
   return (
-    <div id="portfolio">
-      <Navbar />
-      <div className="w-full relative h-[383px]">
-        <Image
-          src="./images/chalets_construction.webp"
-          fill
-          sizes="100%"
-          alt="Picture of a house in Ballycastle built by McHenry Bros"
-          className="w-auto object-cover z-0"
-        />
-      </div>
-      <div className="flex justify-center">
-        <div className="max-w-[1278px] flex flex-col items-center pl-5 pr-5 mb-10">
-          <div className="mt-[50px] mb-[50px]"><span className="text-neutral-700 text-[32px] lg:text-5xl font-bold capitalize">Our </span><span className="text-gold text-[32px] lg:text-5xl font-bold capitalize">Portfolio</span><span className="text-neutral-700 text-[32px] lg:text-5xl font-bold capitalize"> </span></div>
-          <div className="text-neutral-700 text-base lg:text-2xl font-normalleading-10 mb-[100px]">At McHenry Bros Ltd, we take pride in our diverse portfolio of construction projects. From luxurious hotels to practical commercial spaces, our work reflects our commitment to quality, innovation, and community values. <br /><br />Explore our key projects to see how we are building the future, one project at a time.</div>
-          {/* First portfolio item */}
-          <div className="text-neutral-700 text-base lg:text-2xl font-semibold mb-8">The Salthouse Hotel</div>
-          <div className="text-neutral-700 text-lg font-normal mb-8">An Oasis of Luxury</div>
-          <Link href="./salthouse-hotel"><SeeProjectButton /></Link>
-          <div className="flex flex-col lg:flex-row w-full mt-10 gap-4">
-            <div className="relative h-[430px] w-full order-2 lg:order-1">
-              <Image
-                src="./images/chalets_construction.webp"
-                fill
-                sizes="100%"
-                alt="Picture of a house in Ballycastle built by McHenry Bros"
-                className="w-auto object-cover z-0"
-              />
-            </div>
-            <div className="relative h-[430px] w-full order-2 lg:order-1">
-              <Image
-                src="./images/chalet.webp"
-                fill
-                sizes="100%"
-                alt="Picture of a house in Ballycastle built by McHenry Bros"
-                className="w-auto object-cover z-0"
-              />
-            </div>
-          </div>
-        {/* Second portfolio item */}
-        <div className="text-neutral-700 text-base lg:text-2xl font-semibold mb-8 mt-8">The Paddocks</div>
-          <div className="text-neutral-700 text-lg font-normal mb-8">Where Luxury Meets Serenity</div>
-          <Link href="./the-paddocks"><SeeProjectButton /></Link>
-          <div className="flex flex-col lg:flex-row w-full mt-10 gap-4">
-            <div className="relative h-[430px] w-full order-2 lg:order-1">
-              <Image
-                src="./images/semi-kitchen.webp"
-                fill
-                sizes="100%"
-                alt="Picture of a house in Ballycastle built by McHenry Bros"
-                className="w-auto object-cover z-0"
-              />
-            </div>
-            <div className="relative h-[430px] w-full order-2 lg:order-1">
-              <Image
-                src="./images/semi-kitchen2.webp"
-                fill
-                sizes="100%"
-                alt="Picture of a house in Ballycastle built by McHenry Bros"
-                className="w-auto object-cover z-0"
-              />
-            </div>
-          </div>
+    <main>
+      <PageHeader
+        title="Our portfolio"
+        intro="From luxurious hotels to practical commercial spaces, our work reflects our commitment to quality, innovation, and community values."
+        image="./images/chalets_construction.webp"
+        alt="Salthouse chalets under construction"
+      />
 
-        {/* Third portfolio item */}
-        <div className="text-neutral-700 text-base lg:text-2xl font-semibold mb-8 mt-8">Homecare Kitchens and Bathrooms</div>
-          <div className="text-neutral-700 text-lg font-normal mb-8">Commercial Success</div>
-          <Link href="./ballycastle-homecare"><SeeProjectButton /></Link>
-          <div className="flex flex-col lg:flex-row w-full mt-10 gap-4">
-            <div className="relative h-[430px] w-full order-2 lg:order-1">
-              <Image
-                src="./images/homecare.webp"
-                fill
-                sizes="100%"
-                alt="Picture of a house in Ballycastle built by McHenry Bros"
-                className="w-auto object-cover z-0"
-              />
-            </div>
-            <div className="relative h-[430px] w-full order-2 lg:order-1">
-              <Image
-                src="./images/homecare2.webp"
-                fill
-                sizes="100%"
-                alt="Picture of a house in Ballycastle built by McHenry Bros"
-                className="w-auto object-cover z-0"
-              />
-            </div>
-          </div>
-
+      <section className="section">
+        <div className="container-page space-y-14 lg:space-y-20">
+          {projects.map(({ title, tagline, href, images }) => (
+            <article key={title}>
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <h2 className="heading-2">{title}</h2>
+                  <p className="lead mt-1">{tagline}</p>
+                </div>
+                <Link href={href} aria-label={`See project: ${title}`} className="btn self-start border border-ink/30 hover:border-forest hover:bg-forest hover:text-white sm:self-auto">
+                  See project
+                </Link>
+              </div>
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                {images.map(({ src, alt }) => (
+                  <div key={src} className="relative aspect-[3/2] overflow-hidden rounded-lg">
+                    <Image src={src} fill sizes="(min-width: 640px) 50vw, 100vw" alt={alt} className="object-cover" />
+                  </div>
+                ))}
+              </div>
+            </article>
+          ))}
         </div>
-      </div>
-      <Footer />
-    </div>
-  )
+      </section>
+
+      <WhatsAppBand title="Have a project in mind?" />
+    </main>
+  );
 }
