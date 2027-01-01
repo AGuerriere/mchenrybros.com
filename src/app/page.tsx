@@ -84,13 +84,17 @@ export default function Home() {
             </div>
           </div>
           <div className="relative h-[320px] sm:h-[420px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-1/2">
-            <Image
-              src="./images/Lodge.webp"
-              fill
-              priority
-              sizes="(min-width: 1024px) 50vw, 100vw"
+            {/* Plain img: next/image can't emit a srcset in a static export with unoptimized images */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="./images/lodge-1200.webp"
+              srcSet="./images/lodge-800.webp 800w, ./images/lodge-1200.webp 1200w, ./images/lodge-1920.webp 1920w, ./images/lodge-2560.webp 2560w"
+              sizes="(min-width: 1360px) 50vw, (min-width: 1024px) 680px, 100vw"
+              width={2560}
+              height={2560}
+              fetchPriority="high"
               alt="Salthouse lodge with a full-height glazed gable"
-              className="object-cover"
+              className="absolute inset-0 h-full w-full object-cover"
             />
           </div>
         </div>
